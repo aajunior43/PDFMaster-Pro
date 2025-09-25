@@ -182,17 +182,17 @@ export default function PDFViewer({ pdfUrl, currentTool }: PDFViewerProps) {
       </div>
 
       {/* Zoom Controls */}
-      <div className="absolute bottom-4 right-4 bg-white rounded-lg shadow-lg p-2 flex items-center space-x-2">
+      <div className="absolute bottom-2 right-2 sm:bottom-4 sm:right-4 bg-white rounded-lg shadow-lg p-1.5 sm:p-2 flex items-center space-x-1 sm:space-x-2">
         <button
           onClick={() => setScale(prev => Math.max(0.5, prev - 0.1))}
-          className="px-3 py-1 bg-gray-200 hover:bg-gray-300 rounded text-sm"
+          className="px-2 py-1 sm:px-3 sm:py-1 bg-gray-200 hover:bg-gray-300 rounded text-xs sm:text-sm font-medium"
         >
           -
         </button>
-        <span className="text-sm font-medium">{Math.round(scale * 100)}%</span>
+        <span className="text-xs sm:text-sm font-medium min-w-[3rem] text-center">{Math.round(scale * 100)}%</span>
         <button
           onClick={() => setScale(prev => Math.min(2, prev + 0.1))}
-          className="px-3 py-1 bg-gray-200 hover:bg-gray-300 rounded text-sm"
+          className="px-2 py-1 sm:px-3 sm:py-1 bg-gray-200 hover:bg-gray-300 rounded text-xs sm:text-sm font-medium"
         >
           +
         </button>
@@ -200,8 +200,12 @@ export default function PDFViewer({ pdfUrl, currentTool }: PDFViewerProps) {
 
       {/* Tool Indicator */}
       {currentTool !== 'select' && (
-        <div className="absolute top-4 left-4 bg-blue-600 text-white px-3 py-1 rounded-lg text-sm">
-          Ferramenta ativa: {currentTool === 'note' ? 'Nota' : currentTool === 'text' ? 'Texto' : currentTool === 'signature' ? 'Assinatura' : currentTool}
+        <div className="absolute top-2 left-2 sm:top-4 sm:left-4 bg-blue-600 text-white px-2 py-1 sm:px-3 sm:py-1 rounded-lg text-xs sm:text-sm">
+          <span className="hidden sm:inline">Ferramenta ativa: </span>
+          {currentTool === 'note' ? 'Nota' :
+           currentTool === 'text' ? 'Texto' :
+           currentTool === 'signature' ? 'Assinatura' :
+           currentTool}
         </div>
       )}
     </div>
